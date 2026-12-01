@@ -10,6 +10,7 @@ TagManager:
   - Radius
   - Tower
   - TowerMenui
+  - TowerParrent
   layers:
   - Default
   - TransparentFX

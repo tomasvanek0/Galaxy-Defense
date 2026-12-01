@@ -7,7 +7,12 @@ public class TowerMenu : MonoBehaviour
     public GameObject SE;
     public GameObject STower;
     public GameObject TMenu;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public TowerPlace towerPlace;
+
+    private void Start()
+    {
+        towerPlace = GetComponent<TowerPlace>();
+    }
     public void GoGame()
     {
         Destroy(gameObject);
@@ -50,9 +55,12 @@ public class TowerMenu : MonoBehaviour
 
     public void BackToMain()
     {
+        
         Instantiate(TMenu);
         GameManager.Instance.GameState = false;
         GameManager.Instance.TowerPlacementMode = true;
         Destroy(gameObject);
+        Destroy(towerPlace.lastTower);
+        Destroy(towerPlace.towerPreview);
     }
 }

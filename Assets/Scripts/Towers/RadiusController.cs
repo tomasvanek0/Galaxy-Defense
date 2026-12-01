@@ -1,10 +1,8 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class RadiusController : MonoBehaviour
 {
     private GameManager gameManager;
-    private SpriteRenderer sr;
 
 
     
@@ -12,7 +10,6 @@ public class RadiusController : MonoBehaviour
     void Start()
     {
         gameManager = GameManager.Instance;
-        sr = GetComponent<SpriteRenderer>();
     }
     public void ShowRadius()
     {

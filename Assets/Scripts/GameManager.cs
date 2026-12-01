@@ -12,7 +12,6 @@ public class GameManager : MonoBehaviour
     public int PlayerMoney;
     public GameObject TowerMenu;    
     private bool lastPlacementModeState; // Hlídá změnu stavu
-
     public List<GameObject> TowersRadius = new List<GameObject>();
 
     void Awake()
