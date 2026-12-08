@@ -55,12 +55,13 @@ public class TowerMenu : MonoBehaviour
 
     public void BackToMain()
     {
-        
         Instantiate(TMenu);
         GameManager.Instance.GameState = false;
         GameManager.Instance.TowerPlacementMode = true;
         Destroy(gameObject);
-        Destroy(towerPlace.lastTower);
-        Destroy(towerPlace.towerPreview);
+        if (towerPlace != null && towerPlace.towerPreview != null)
+        {
+            Destroy(towerPlace.towerPreview);
+        }
     }
 }

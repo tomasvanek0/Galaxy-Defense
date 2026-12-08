@@ -1041,8 +1041,7 @@ Transform:
   m_LocalPosition: {x: -2.17702, y: -2.68154, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 802119992}
+  m_Children: []
   m_Father: {fileID: 1050624527}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &792686244
@@ -1057,11 +1056,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60841aeb6f8454345925fb28c3bb8e90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadiusController
---- !u!4 &802119992 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-  m_PrefabInstance: {fileID: 1734073140}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &825094741
 GameObject:
   m_ObjectHideFlags: 0
@@ -1565,7 +1559,6 @@ MonoBehaviour:
   PlayerHealth: 30
   PlayerMoney: 30
   TowerMenu: {fileID: 4463564968941648456, guid: e6dea8f4a62b1fa48957e29ad4e90a4b, type: 3}
-  TowersRadius: []
 --- !u!1 &1633628924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1676,63 +1669,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1050624527}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1734073140
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 792686243}
-    m_Modifications:
-    - target: {fileID: 4159083453638598702, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_Name
-      value: LaserTower
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.7883935
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.0449057
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5837802623096933561, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8c0699ceaab007044be960c1226d0f6b, type: 3}
 --- !u!1 &1747163781
 GameObject:
   m_ObjectHideFlags: 0

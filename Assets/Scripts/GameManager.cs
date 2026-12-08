@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +14,7 @@ public class GameManager : MonoBehaviour
     public int PlayerMoney;
     public GameObject TowerMenu;    
     private bool lastPlacementModeState; // Hlídá změnu stavu
-    public List<GameObject> TowersRadius = new List<GameObject>();
+    public ObservableCollection<GameObject> TowersRadius =  new ObservableCollection<GameObject>();
 
     void Awake()
     {
@@ -22,10 +24,28 @@ public class GameManager : MonoBehaviour
         }        
     }
 
+    private void OnEnable()
+    {
+        TowersRadius.CollectionChanged += OnTowersRadiusChanged;
+    }
+
+    private void OnDisable()
+    {
+        TowersRadius.CollectionChanged -= OnTowersRadiusChanged;
+    }
+
     void Start()
     {
         radiusController = FindAnyObjectByType<RadiusController>();
-        TowersRadius.AddRange(GameObject.FindGameObjectsWithTag("Radius"));
+        GameObject[] foundObjects = GameObject.FindGameObjectsWithTag("Radius");
+
+        foreach (GameObject obj in foundObjects)
+        {
+            if (obj != null && !TowersRadius.Contains(obj))
+            {
+                TowersRadius.Add(obj);
+            }
+        }
         GameState = true;
         TowerPlacementMode = true;
         PlayerHealth = 30;
@@ -80,6 +100,21 @@ public class GameManager : MonoBehaviour
             }
 
             lastPlacementModeState = TowerPlacementMode;
+        }
+    }
+
+    private void OnTowersRadiusChanged(object sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action == NotifyCollectionChangedAction.Add && e.NewItems != null)
+        {
+            foreach (GameObject addedObj in e.NewItems)
+            {
+                Debug.Log($"Přidán objekt s tagem Radius: {addedObj.name}");
+            }
+            radiusController.ShowRadius();
+        }
+        else if (e.Action == NotifyCollectionChangedAction.Remove && e.OldItems != null)
+        {
         }
     }
 }
